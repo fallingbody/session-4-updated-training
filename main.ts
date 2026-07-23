@@ -1,0 +1,201 @@
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    projectile = sprites.createProjectileFromSprite(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . 4 4 . . . . . . . 
+        . . . . . . 4 5 5 4 . . . . . . 
+        . . . . . . 2 5 5 2 . . . . . . 
+        . . . . . . . 2 2 . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, mySprite, -50, 0)
+})
+sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
+    sprites.destroy(mySprite2, effects.spray, 100)
+    info.changeScoreBy(1)
+})
+let mySprite2: Sprite = null
+let projectile: Sprite = null
+let mySprite: Sprite = null
+scene.setBackgroundImage(img`
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9999999999888888888ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99966666666668888888cc999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff999666666666666888888888cccc999ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff999666666666666668888888888ccccccc999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99999666666666666668888888888888ccccccc99fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffff99999996666666d66688888888888888888ccccccc9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffff9999999996666666d668888888888888888888ccccccc99ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffff99999999cc666666dd6688866668866668888888cccccccc9fffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffff9999999ccccc6666666668888666666666688888bbbcccccccc99fffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffff9999999ccfcc996666666688888888888888ccccccbbbccccbcccc9ffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffff999999ccbbcc99966666666888d88888888cccccccccbbccbccccccc9fffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffff999999ccbbbc9999666666668888888888ccccccccccccccccccccccbc9ffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffff9999999cbbbc9999966669966888888888ccccccccbccccccbcccccccccc9fffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffff9999999cbbbbc99999666999688888d8888cccccbbbbbbbbbbbbbbcccccccc9ffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffff999999cccbbbc99999966969968888888888ccbbbcbbbbbbbbbbbbbbbccccccc9fffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffff99999cccbbbbbc99999966999668888888888bb8bbbbbbbbbccccccccbbbcccccc9ffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffff99999ccbbbbbbbc99999966996668888888866bbbbbbbb88888888888cccbbcccccc9fffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffff999cccbbbbcccbbc9999669966668888888886888888888888888888888ccbcc8ccc9fffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffff999ccfcccccc99ccc99996666666688888886888888888888888888888888ccc88cccc9ffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffff9999cccc9999999999999666666666688888668888888888ccc88888888888888888cccc9fffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffff9999999999999999999966666666668888866888888888cccc888888888888888888cccc9fffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffff999999999999999999996666666666688888688888888cccbbccc88cc888888888888ccccccffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffff99999999ddd999966666666666666666888888888888cccbbbbbbbcccccc88888888888ccccc8fffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffff9999999dddddd66666666666669666666888888888cccbbbbbbbbbbbbcccccccccc8888ccccc8fffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999dd9d9dddddddd66666666666666668888888cccbddbbbbbbbbbbbccccccccccc88888ccc88ffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999dd9ddddddd6666966666666666666688888ccbbbddbdddddddbbccccccccccccc88888c888ffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999999999ddddd666966666666666666888888cbbbbddddddddbbbbcccbcccccccccc88888888ffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff9999999999999999d666996666666666688888888cbbdddddddddbbbbbccccccccccccccc88888888fffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff99999999999999996666699666666666688888888cbbddbbddddbbbbbbcccccccccccccccc8888888fffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff99cc9999999999996666666966666966888888888cbddbbdbddbbbbbbbcccccccccccbccccc888888fffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff999ccccc9999999999666666966666966888888888cbddbddddbbbbbbbbcccbcccccccccccccc888888ffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff999cbbbbccc999999966666996666696688888888ccbddbbddbbbbbbbbbcccccccccccccccccc888888ffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff999cbbbbbbc999999966666966666696688888888cbbddbbbbbbbbbbbbbcccccccccccccccccc888888ffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbbbc999999966669666666696688888888cbdddddbbbbbbbbbbbcccccccbcccccccbbb8888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbbbccc9999996666666666666688888888cbbbbddbbbbbbbbbbbcccccccbbccccccbbb8888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbcbcccc999996699666666666688688888cbbbbbdbbbbbbbbbbbcccccbccbcccccccb88888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbccccccc99999699966666666688688888ccbbbbbbbbbbbbbbbbbbccccccbcccccc8888888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbcccccccccc9999999666666666866889888ccccbbbbbbbbbbbbbbbbcccccbccccc88888888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbccccccccccccc9999966666666868888888888ccccbbbbbbbbbbbbbbbcccccccc888888888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999ccbbcccccccccccfc9969966666666868888888888888ccbbbbbbbbbbbbcbcccccccc888888888b88fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999cbbccccccccccccbccf99666666668888888888888888ccbbbbbbbbbbbcbcccccccc888998888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999ccbbcccccccccccbbccf966666668888888888888888888cbbbbbbbbbccbccccccc8888999888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999ccbbbccbbcccccccbbccf666666688888888ccc888888888cbbbbbbbbbcccccccccc8899899888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbbbcbcccccccbbcff666966888888888cbcc888888888cbbbbbbbbccccccccc88899998888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999cbbbbbbcbcccccccbcf6669999988886888ccbbccccc88888ccbbbbbbbcccccccc888999988888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999ccbbbbbcbbbbccccccf6669999668888888cbbbbbbbc888888cbbbbbbbccccccc8888888888888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999cbbbbbbbbbbcccccff6666966668888888cccbbbbbcc88888cbbbbbbbccccccc8888888888888888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999cbbbbbbbbbccccccff666666666888888888cbbbccc888888cbbbbbbbcccccc8888888888888c888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999cbbbbbbbbbbccccf66666666666888888888ccccc88888888cbbbbbbbcccccc888888888888cc888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff9999ccbbbbbbcbbbccccf666666666668888888888888888888888cbbbbbbccccccc88888888888cbc888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999cbbbbbbbccccccc6666c66666668888888888888888888888cbbbbbcccccccc888888888ccccc888fffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff99999ccbbbbbcccccccf6666cc6666668888688888888888888888cbbbbbcccccccc888888888cbbc8888fffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff999999cbbbbbcccccc66666ccc666668888688888888888888888cbbbbbbccccccc888888888cccc888ffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff999999cbbbbbcccccf66666ccc666668888888888888888888888cbbbbbcccccccc8888888888888888ffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffff99999ccbbbbbbcdd9666666cccc66668888888888888888888888cbbbbbccbcccc88888888888888888ffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff9999cbbbbbbcc9dd6666666cccc6666888888888888888888888cbbbbbcbccc888888888888888888fffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff99999cbbbbbc99dd6666666ccccc666688888888888888888888cbbbbbbccc8888888888d88888888fffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffff99999cbbbbbc99ddd6666666cccc666668888888888888888888cbbbbbbccc888888888dd88888888fffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999cbbbbc99ddd6696666ccccc66666888666699688888888ccbbbbbcc9999888888d88888888ffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999cbbbbc999ddd6666666cccc666668888666968888888888cbbbbccc999988888d888888888ffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffff99999ccbbbc9996ddd6666666cccc66666888689986688888888ccbbbcc99998888888888888888ffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffff99999cbbbcc99666dd666666cccc666668868669666888888888cbbbbc9998888888888888888fffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffff99999cccbbc9966666666666ccccc66666888889866888888888cccccc9988888888888888888fffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffff999999cbbbc9966966666966ccccc6666888889866688888888888888888888888888888888ffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffff99999ccccc966666666696ddcccc666688888988888888888888888888888888888888888fffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffff9999999999966666666666ddccccd66688888888888888888888888888888888888888888fffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffff9999999996666666666666ddccdd6668888888888888888888888888888888888888888ffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffff999999966666666666666ddd6dd666888888888888888898888888888888888888888fffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffff99999966f666666666666dddd6d668888888889998888898888888888888888888888fffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffff9999966666666666666666dd6d66888888888999988889988888888898888888888ffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffff9999999966666966666666ddd6688888888899998888889888888999988888888fffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffff999999966666969966666ddd6688888888888999888888888ccc9bb98888888ffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffff999999999999999966666dd6668888888888899888888888ccbbbb9888888fffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffff99999999999699966666666666888888888888888888888ccbbbb988888ffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffff9969999999699996666666666666888888888888888888cbbb9888888fffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffff966666666669996666666666666688888888888888888ccc8888888ffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffff996666666699966666666d6666668888888888888888888888888fffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffff966666669996666666dddd666688886688888888888888888fffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffff99666669996666666666d66666666666888888888888888ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffff9666669966666666666d66666666666888888888888ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99666999666666666666666666666688888888888fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9996696666666666666666666666668888888fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9996666666666666666666666666888ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9996666666666666666666999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9999999999999999999ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    `)
+mySprite = sprites.create(img`
+    ................
+    ........ffffffff
+    ........ffffffff
+    ........f211111f
+    ......fffff111ff
+    ......fffff111f.
+    ......f211911ff.
+    ....fffff911fff.
+    ....ff11111122f.
+    ....ff11111222f.
+    ffffff1111111fff
+    9f1111112211111f
+    9f1111122111111f
+    ffffff1122111fff
+    ....ff11111222f.
+    ....ff11111122f.
+    ....fffff911fff.
+    ......f211911ff.
+    ......fffff111f.
+    ......fffff111ff
+    ........f211111f
+    ........ffffffff
+    ........ffffffff
+    ................
+    `, SpriteKind.Player)
+mySprite.setPosition(144, 60)
+mySprite.setStayInScreen(true)
+controller.moveSprite(mySprite, 0, 100)
+info.startCountdown(10)
+game.onUpdateInterval(500, function () {
+    mySprite2 = sprites.create(img`
+        . . . . . . f f f f . . . . . . 
+        . . . . f f 2 2 2 2 f f . . . . 
+        . . . f 2 2 2 2 2 2 2 2 f . . . 
+        . . f 2 2 2 2 2 2 2 2 2 2 f . . 
+        . . f 2 2 f f f f f f 2 2 f . . 
+        . . f f f f e e e e f f f f . . 
+        . . f e e e e e e e e e e f . . 
+        . f e e f f e e e e f f e e f . 
+        . f e e f b f e e f b f e e f . 
+        . f e e f b f e e f b f e e f . 
+        . f e e f f e e e e f f e e f . 
+        . f e e e e e e e e e e e e f . 
+        . f e e f f f f f f f f e e f . 
+        . . f e e e e e e e e e e f . . 
+        . . . f f f f f f f f f f . . . 
+        . . . . . . f f f f . . . . . . 
+        `, SpriteKind.Enemy)
+    mySprite2.setPosition(0, randint(0, scene.screenHeight()))
+    mySprite2.setVelocity(50, 0)
+})
